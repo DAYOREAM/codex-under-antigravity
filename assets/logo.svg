@@ -1,6 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <rect x="14" y="14" width="100" height="100" rx="26" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
-  <path d="M40 50 L56 64 L40 78" fill="none" stroke="#141518" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="62" y1="78" x2="84" y2="78" stroke="#9096A3" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="84" cy="48" r="7.5" fill="#1D4ED8"/>
+  <title>Codex CLI</title>
+  <defs>
+    <mask id="codex-cli-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <g transform="translate(12.8 12.8) scale(4.2667)">
+        <path fill="#FFFFFF" fill-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"/>
+      </g>
+    </mask>
+    <radialGradient id="ag-green" cx="16%" cy="40%" r="54%" fx="12%" fy="38%">
+      <stop offset="0%" stop-color="#00B95C" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#00B95C" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#00B95C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ag-yellow" cx="38%" cy="14%" r="48%" fx="34%" fy="12%">
+      <stop offset="0%" stop-color="#FFEE48" stop-opacity="1"/>
+      <stop offset="42%" stop-color="#FBBC04" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FBBC04" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ag-red" cx="84%" cy="24%" r="50%" fx="86%" fy="20%">
+      <stop offset="0%" stop-color="#FC413D" stop-opacity="1"/>
+      <stop offset="52%" stop-color="#FC413D" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#FC413D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ag-blue" cx="62%" cy="84%" r="60%" fx="58%" fy="86%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.95"/>
+      <stop offset="52%" stop-color="#3186FF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#3186FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ag-sky" cx="88%" cy="68%" r="40%">
+      <stop offset="0%" stop-color="#749BFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#749BFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g mask="url(#codex-cli-mask)">
+    <rect width="128" height="128" fill="#3186FF"/>
+    <rect width="128" height="128" fill="url(#ag-green)"/>
+    <rect width="128" height="128" fill="url(#ag-yellow)"/>
+    <rect width="128" height="128" fill="url(#ag-red)"/>
+    <rect width="128" height="128" fill="url(#ag-blue)"/>
+    <rect width="128" height="128" fill="url(#ag-sky)"/>
+  </g>
 </svg>

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex CLI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f7f7f8;
+      --surface: #ffffff;
+      --surface-subtle: #f1f2f4;
+      --surface-hover: #eaecf0;
+      --ink-1: #141518;
+      --ink-2: #5b616e;
+      --ink-3: #646b78;
+      --accent: #1d4ed8;
+      --accent-soft: #eef4ff;
+      --accent-hover: #dbeafe;
+      --accent-ring: rgba(29, 78, 216, 0.18);
+      --ok: #047857;
+      --warn: #b45309;
+      --err: #b91c1c;
+      --err-soft: #fef2f2;
+      --err-hover: #fee2e2;
+      --btn-primary-bg: var(--ink-1);
+      --btn-primary-fg: #ffffff;
+      --btn-primary-hover: #2b2f38;
+      --focus-ring: rgba(29, 78, 216, 0.35);
+      --focus-ring-soft: rgba(29, 78, 216, 0.16);
+      --seg-hover: rgba(255, 255, 255, 0.55);
+      --seg-active-bg: var(--surface);
+      --option-bg: #ffffff;
+      --option-fg: #141518;
+      --option-disabled-fg: #646b78;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 20px rgba(15, 23, 42, 0.035);
+      --shadow-pill: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-chip: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: var(--color-background-secondary, #0f1116);
+      --surface: var(--color-background-primary, #191d24);
+      --surface-subtle: var(--color-background-tertiary, #252b36);
+      --surface-hover: #313847;
+      --ink-1: var(--color-text-primary, #f1f3f7);
+      --ink-2: var(--color-text-secondary, #b5becd);
+      --ink-3: var(--color-text-tertiary, #9aa4b4);
+      --accent: var(--color-text-info, #93c5fd);
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-hover: rgba(59, 130, 246, 0.25);
+      --accent-ring: rgba(147, 197, 253, 0.42);
+      --ok: var(--color-text-success, #6ee7b7);
+      --warn: var(--color-text-warning, #fcd34d);
+      --err: var(--color-text-danger, #fca5a5);
+      --err-soft: rgba(239, 68, 68, 0.16);
+      --err-hover: rgba(239, 68, 68, 0.25);
+      --btn-primary-bg: #eef0f4;
+      --btn-primary-fg: #111318;
+      --btn-primary-hover: #ffffff;
+      --focus-ring: rgba(147, 197, 253, 0.85);
+      --focus-ring-soft: rgba(147, 197, 253, 0.72);
+      --seg-hover: rgba(255, 255, 255, 0.08);
+      --seg-active-bg: #363f50;
+      --option-bg: #1c2028;
+      --option-fg: #f1f3f7;
+      --option-disabled-fg: #8f99a9;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.32);
+      --shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        color-scheme: dark;
+        --canvas: var(--color-background-secondary, #0f1116);
+        --surface: var(--color-background-primary, #191d24);
+        --surface-subtle: var(--color-background-tertiary, #252b36);
+        --surface-hover: #313847;
+        --ink-1: var(--color-text-primary, #f1f3f7);
+        --ink-2: var(--color-text-secondary, #b5becd);
+        --ink-3: var(--color-text-tertiary, #9aa4b4);
+        --accent: var(--color-text-info, #93c5fd);
+        --accent-soft: rgba(59, 130, 246, 0.16);
+        --accent-hover: rgba(59, 130, 246, 0.25);
+        --accent-ring: rgba(147, 197, 253, 0.42);
+        --ok: var(--color-text-success, #6ee7b7);
+        --warn: var(--color-text-warning, #fcd34d);
+        --err: var(--color-text-danger, #fca5a5);
+        --err-soft: rgba(239, 68, 68, 0.16);
+        --err-hover: rgba(239, 68, 68, 0.25);
+        --btn-primary-bg: #eef0f4;
+        --btn-primary-fg: #111318;
+        --btn-primary-hover: #ffffff;
+        --focus-ring: rgba(147, 197, 253, 0.85);
+        --focus-ring-soft: rgba(147, 197, 253, 0.72);
+        --seg-hover: rgba(255, 255, 255, 0.08);
+        --seg-active-bg: #363f50;
+        --option-bg: #1c2028;
+        --option-fg: #f1f3f7;
+        --option-disabled-fg: #8f99a9;
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.32);
+        --shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink-1);
+      font-family: var(--font);
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 18px 16px 28px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-1);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: var(--shadow-chip);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--ink-3);
+      flex-shrink: 0;
+    }
+    .dot.ready { background: var(--ok); }
+    .dot.busy { background: var(--accent); animation: pulse 1.4s ease-in-out infinite; }
+    .dot.error { background: var(--err); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.82); }
+    }
+
+    .engine-error {
+      display: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--err-soft);
+      color: var(--err);
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+    button:hover:not(:disabled):where(:not([aria-disabled="true"])) {
+      background: var(--surface-hover);
+      color: var(--ink-1);
+    }
+    button:active:not(:disabled):where(:not([aria-disabled="true"])) {
+      transform: scale(0.985);
+    }
+    button:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 1px;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    button[aria-disabled="true"] {
+      opacity: 0.65;
+      cursor: progress;
+    }
+
+    button.primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      padding: 7px 14px;
+      border-radius: var(--radius-md);
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--btn-primary-hover);
+      color: var(--btn-primary-fg);
+    }
+
+    button.soft {
+      background: var(--surface-subtle);
+      color: var(--ink-1);
+      border-radius: var(--radius-md);
+    }
+    button.soft:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+
+    button.danger {
+      background: var(--err-soft);
+      color: var(--err);
+      border-radius: var(--radius-md);
+    }
+    button.danger:hover:not(:disabled) {
+      background: var(--err-hover);
+      color: var(--err);
+    }
+
+    .surface {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 0;
+    }
+    .section-head:hover {
+      background: transparent;
+    }
+
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink-1);
+    }
+
+    .section-meta {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+    }
+
+    .settings-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .settings-body.collapsed {
+      display: none;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--ink-3);
+      font-weight: 400;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background: var(--surface-subtle);
+      color: var(--ink-1);
+      caret-color: var(--ink-1);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      outline: none;
+      transition: background 0.14s ease, box-shadow 0.14s ease;
+    }
+    input[type="text"]::placeholder, textarea::placeholder {
+      color: var(--ink-3);
+      opacity: 1;
+    }
+    textarea {
+      font-family: var(--font);
+      resize: vertical;
+      min-height: 64px;
+      line-height: 1.5;
+    }
+    input[type="text"]:focus, textarea:focus {
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--focus-ring-soft);
+    }
+
+    .quota-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .quota-card { display: grid; gap: 4px; padding: 8px 10px; border-radius: var(--radius-md); background: var(--surface-subtle); font-size: 11.5px; }
+    .quota-card strong { font: 600 20px var(--mono); }
+    .quota-card small { color: var(--ink-3); font-size: 10.5px; }
+    .quota-track { height: 4px; border-radius: 4px; overflow: hidden; background: var(--surface-hover); }
+    .quota-track i { display: block; width: 0; height: 100%; }
+    .effort-control { display: flex; align-items: center; gap: 8px; }
+    .effort-control input { width: min(24vw, 110px); accent-color: var(--accent); }
+    .effort-control output { min-width: 6ch; text-align: right; font-family: var(--mono); }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+    }
+
+    .seg button {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      border-radius: var(--radius-sm);
+      color: var(--ink-2);
+      background: transparent;
+      text-align: center;
+    }
+    .seg button:hover:not(:disabled):where(:not([aria-disabled="true"])) {
+      background: var(--seg-hover);
+      color: var(--ink-1);
+    }
+    .seg button.active {
+      background: var(--seg-active-bg);
+      color: var(--ink-1);
+      font-weight: 600;
+      box-shadow: var(--shadow-pill);
+    }
+
+    .save-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .toast {
+      font-size: 11.5px;
+      color: var(--ok);
+      min-height: 18px;
+    }
+    .toast.err { color: var(--err); }
+
+    .empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-3);
+      font-size: 12.5px;
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+    }
+
+    #round-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+      min-width: 0;
+      padding: 2px;
+    }
+    .round-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      font-size: 11.5px;
+    }
+    .round-pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--ink-1);
+      box-shadow: inset 0 0 0 1px var(--accent-ring);
+      font-weight: 600;
+    }
+    .round-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-3);
+    }
+    .round-dot.running { background: var(--accent); }
+    .round-dot.completed { background: var(--ok); }
+    .round-dot.failed { background: var(--err); }
+    .round-dot.aborted { background: var(--warn); }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+    }
+
+    .tab-btn {
+      font-size: 11.5px;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--ink-2);
+    }
+    .tab-btn.active {
+      background: var(--seg-active-bg);
+      color: var(--ink-1);
+      font-weight: 600;
+      box-shadow: var(--shadow-pill);
+    }
+
+    .log-box, .diff-box, .resp-box {
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      max-height: 280px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink-1);
+    }
+    .resp-box {
+      font-family: var(--font);
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .prompt-list {
+      display: grid;
+      gap: 12px;
+      max-height: 280px;
+      overflow: auto;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+    }
+    .prompt-list:focus-visible { outline: 2px solid var(--accent); }
+    .prompt-entry {
+      min-width: 0;
+      padding: 12px 14px;
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+    }
+    .prompt-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 8px;
+    }
+    .prompt-header time { color: var(--ink-3); font-size: 11px; }
+    .prompt-text { white-space: pre-wrap; word-break: break-word; }
+
+    .event-line {
+      padding: 4px 0;
+      display: flex;
+      gap: 8px;
+    }
+    .event-time { color: var(--ink-3); flex-shrink: 0; }
+    .event-type { color: var(--accent); flex-shrink: 0; font-weight: 500; }
+    .event-msg { color: var(--ink-1); }
+
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .file-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .file-pill:hover:not(:disabled) {
+      background: var(--accent-hover);
+      color: var(--accent);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .action-bar > .toast:empty { display: none; }
+    #btn-send-whip { align-self: flex-end; }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    [hidden] { display: none !important; }
+    .view-switcher { grid-template-columns: 1fr; }
+    .main-view { display: flex; flex-direction: column; gap: 16px; }
+    .job-select, .session-select {
+      padding: 6px 8px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--ink-1);
+      color-scheme: inherit;
+      font: inherit;
+    }
+    select option, select optgroup {
+      background-color: var(--option-bg);
+      color: var(--option-fg);
+    }
+    select option:disabled {
+      color: var(--option-disabled-fg);
+    }
+    .job-select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+    .session-select {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 10px;
+      text-overflow: ellipsis;
+    }
+    .job-select:focus-visible, .session-select:focus-visible { outline: 2px solid var(--accent); }
+
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-title">Codex CLI</span>
+        <span class="status-chip" id="engine-pill">
+          <span class="dot" id="engine-dot"></span>
+          <span id="engine-text">待命</span>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-refresh" title="刷新状态">刷新</button>
+        <button type="button" id="btn-engine" title="启动或停止底层官方 Codex 服务">预热引擎</button>
+      </div>
+    </header>
+
+    <nav class="seg view-switcher" aria-label="Codex CLI 视图">
+      <button type="button" class="active" id="view-jobs" aria-pressed="true" aria-controls="jobs-view">任务监控</button>
+    </nav>
+
+    <select class="session-select" id="session-select" aria-label="选择会话">
+      <option value="" disabled selected>选择会话（未绑定）...</option>
+    </select>
+
+    <div class="engine-error" id="engine-error" role="alert"></div>
+
+    <div class="main-view" id="jobs-view">
+    <section class="surface">
+      <button type="button" class="section-head" id="settings-toggle" aria-expanded="true" aria-controls="settings-body">
+        <span class="section-title">模型设置</span>
+        <span class="section-meta" id="settings-summary">gpt-6.2-sol · high</span>
+      </button>
+      <div class="settings-body" id="settings-body">
+        <section class="field" aria-labelledby="quota-label">
+          <div class="field-label">
+            <span id="quota-label">额度查阅</span>
+            <button type="button" class="soft" id="quota-refresh">刷新</button>
+          </div>
+          <div class="quota-grid">
+              <div class="quota-card" id="quota-primary">
+                <span>5 小时限额剩余</span>
+                <strong>--%</strong>
+                <div class="quota-track" aria-hidden="true"><i></i></div>
+                <small>暂无重置时间</small>
+              </div>
+              <div class="quota-card" id="quota-secondary">
+                <span>周限额剩余</span>
+                <strong>--%</strong>
+                <div class="quota-track" aria-hidden="true"><i></i></div>
+                <small>暂无重置时间</small>
+              </div>
+          </div>
+        </section>
+        <div class="field">
+          <div class="field-label">
+            <label for="input-model">子代理模型</label>
+            <span class="field-hint">自动同步账号目录</span>
+          </div>
+          <select class="session-select" id="input-model"><option>gpt-6.2-sol</option></select>
+        </div>
+
+        <div class="field-label">
+          <label for="input-effort">思考强度</label>
+          <div class="effort-control">
+            <input id="input-effort" type="range" min="0" max="0" step="1" value="0" />
+            <output id="effort-label" for="input-effort">high</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">
+            <span>权限设置</span>
+            <span class="field-hint">限制执行上限</span>
+          </div>
+          <div class="seg" id="sandbox-seg">
+            <button type="button" data-sandbox="read-only">只读审查</button>
+            <button type="button" data-sandbox="workspace-write">工作区可写</button>
+            <button type="button" data-sandbox="danger-full-access">完全权限</button>
+          </div>
+        </div>
+
+        <div class="save-row">
+          <span class="toast" id="save-toast" role="status" aria-live="polite"></span>
+          <button type="button" class="primary" id="btn-save-settings">保存默认设置</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface empty" id="jobs-empty" hidden></section>
+
+    <section class="surface" id="detail-card" hidden>
+      <div class="section-head">
+        <span class="section-title" id="detail-title">任务详情</span>
+        <span class="section-meta" id="detail-meta"></span>
+      </div>
+
+      <select class="job-select" id="job-select" aria-label="选择任务" hidden></select>
+
+      <div class="tabs-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="btn-tab-events" data-tab="events" role="tab" aria-controls="tab-events" aria-selected="true">实时事件</button>
+          <button type="button" class="tab-btn" id="btn-tab-response" data-tab="response" role="tab" aria-controls="tab-response" aria-selected="false">Codex 回复</button>
+          <button type="button" class="tab-btn" id="btn-tab-diff" data-tab="diff" role="tab" aria-controls="tab-diff" aria-selected="false">Git Diff</button>
+          <button type="button" class="tab-btn" id="btn-tab-prompts" data-tab="prompts" role="tab" aria-controls="tab-prompts" aria-selected="false">派活指令</button>
+        </div>
+        <button type="button" class="soft" id="btn-refresh-diff" style="display:none;">刷新当前工作区 Diff</button>
+      </div>
+
+      <div id="round-strip" role="group" aria-label="选择轮次"></div>
+
+      <div id="tab-events" class="log-box" role="tabpanel" aria-labelledby="btn-tab-events" tabindex="0"></div>
+      <div id="tab-response" class="resp-box" role="tabpanel" aria-labelledby="btn-tab-response" tabindex="0" hidden></div>
+      <div id="tab-diff" role="tabpanel" aria-labelledby="btn-tab-diff" tabindex="0" hidden>
+        <div class="file-list" id="diff-files"></div>
+        <div class="diff-box" id="diff-content"></div>
+      </div>
+      <div id="tab-prompts" class="prompt-list" role="tabpanel" aria-labelledby="btn-tab-prompts" tabindex="0" hidden></div>
+
+      <div class="action-bar">
+        <div class="action-row">
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="danger" id="btn-abort-job" style="display:none;">一键急停</button>
+            <button type="button" class="soft" id="btn-delete-job">删除记录</button>
+          </div>
+          <span class="section-meta" id="detail-thread"></span>
+        </div>
+
+        <div id="whip-box" style="display:none; flex-direction:column; gap:8px;">
+          <textarea id="whip-note" placeholder="输入验收意见或整改要求，发回对话让我抽 Codex 鞭子返工..."></textarea>
+          <button type="button" class="primary" id="btn-send-whip">发回对话抽鞭子</button>
+        </div>
+        <span class="toast" id="whip-toast" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    </div>
+
+  </div>
+  <!--__APP_SCRIPT__-->
+</body>
+</html>

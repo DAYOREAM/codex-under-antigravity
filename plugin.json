@@ -1,0 +1,15 @@
+{
+  "name": "codex-overseer",
+  "displayName": "Codex CLI",
+  "version": "1.0.0",
+  "description": "Run parallel Codex jobs with optional Git worktrees, event-driven waits, and a conversation-scoped job monitor in the sidebar.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Codex CLI 侧边栏查看模型设置和任务状态",
+    "让 Codex 实现这个需求，完成后由你审查 git diff 并跑测试验收",
+    "派只读模式的 Codex 对当前改动做一次深度 Code Review"
+  ],
+  "author": "DAYOREAM",
+  "homepage": "https://github.com/DAYOREAM/codex-under-antigravity",
+  "repository": "https://github.com/DAYOREAM/codex-under-antigravity"
+}
